@@ -4,7 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4efe3">
-  {%- seo -%}
+  {%- comment -%} jekyll-seo-tag 출력에서 Jekyll 버전 표시(generator)만 제거 — 2026-12-18 보안 재검수 WEB-13 {%- endcomment -%}
+  {%- capture seo_tags -%}{%- seo -%}{%- endcapture -%}
+  {%- capture seo_generator -%}<meta name="generator" content="Jekyll v{{ jekyll.version }}" />{%- endcapture -%}
+  {{ seo_tags | remove: seo_generator }}
   <link rel="icon" type="image/png" sizes="512x512" href="{{ '/assets/img/favicon.png' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/img/favicon.png' | relative_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
